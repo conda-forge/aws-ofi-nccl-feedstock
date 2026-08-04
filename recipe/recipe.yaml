@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "1.19.2"
+  version: "1.20.0"
 
 package:
   name: aws-ofi-nccl
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://github.com/aws/aws-ofi-nccl/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 940a1458eeaa8bf619a24c10b2d317a665de6dc529874c921fa43f4d78da933e
+  sha256: e0e26aa96335f72c9e471ee4f3e2d140e6c6812ec6720b0f301de05fb3f77372
 
 build:
   number: 0
@@ -25,7 +25,7 @@ requirements:
     - ${{ stdlib("c") }}
     - autoconf
     - automake
-    - cuda-nvcc 
+    - cuda-nvcc
     - libtool
     - pkg-config
     - make
