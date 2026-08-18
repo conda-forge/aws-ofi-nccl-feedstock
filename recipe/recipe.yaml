@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "1.20.0"
+  version: "1.21.0"
 
 package:
   name: aws-ofi-nccl
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://github.com/aws/aws-ofi-nccl/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: e0e26aa96335f72c9e471ee4f3e2d140e6c6812ec6720b0f301de05fb3f77372
+  sha256: de6d60a18ae83f933ff1042271e0865f935b9fc82559309547c109d421453114
 
 build:
   number: 0
