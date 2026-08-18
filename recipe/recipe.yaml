@@ -1,15 +1,16 @@
 schema_version: 1
 
 context:
-  version: "1.20.0"
+  version: "1.21.0"
 
 package:
   name: aws-ofi-nccl
   version: ${{ version }}
 
 source:
-  url: https://github.com/aws/aws-ofi-nccl/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: e0e26aa96335f72c9e471ee4f3e2d140e6c6812ec6720b0f301de05fb3f77372
+  - git: https://github.com/aws/aws-ofi-nccl.git
+    rev: v${{ version }}
+    submodules: true
 
 build:
   number: 0
@@ -26,11 +27,12 @@ requirements:
     - autoconf
     - automake
     - cuda-nvcc
+    - git
     - libtool
     - pkg-config
     - make
   host:
-    - mvapich
+    - ${{ mpi }}
 
 tests:
   - script:
@@ -45,6 +47,7 @@ about:
     - NOTICE
     - 3rd-party/nccl/LICENSE.txt
     - 3rd-party/boost/LICENSE_1_0.txt
+    - 3rd-party/efa-dp-direct/LICENSE
   summary: NCCL OFI plugin enabling GPU-to-GPU communication over libfabric-supported networks
   description: |
     The AWS OFI NCCL plugin implements the NCCL network plugin API on top of
